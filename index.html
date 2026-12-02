@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What opportunities are available at Middlebury?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Libre+Franklin:wght@400;500;600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f6f8; --ink:#14202b; --muted:#53626f; --line:#cfd9e0;
+  --accent:#00386b; --accent-ink:#ffffff; --green:#2f6b3f; --soft:#e4ecf1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1720; --ink:#e6edf2; --muted:#98a8b5; --line:#2a3a47;
+    --accent:#8fb8e8; --accent-ink:#0e1720; --green:#8cc79b; --soft:#18242f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1720; --ink:#e6edf2; --muted:#98a8b5; --line:#2a3a47;
+  --accent:#8fb8e8; --accent-ink:#0e1720; --green:#8cc79b; --soft:#18242f; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,7vw,72px) 20px 64px}
+h1{font:600 clamp(2rem,6.5vw,3.4rem)/1.12 "Newsreader",Georgia,serif;margin:0 0 .4em;letter-spacing:-.01em}
+.dateWrap{display:inline-block;border-bottom:3px solid var(--accent)}
+input[type=date]{font:inherit;color:var(--accent);background:transparent;border:0;padding:0 2px;cursor:pointer;color-scheme:inherit}
+input[type=date]:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sub{color:var(--muted);margin:0 0 2.2rem;max-width:56ch}
+h2{font:600 1.15rem/1.3 "Newsreader",Georgia,serif;margin:2.4rem 0 .2rem;padding-top:1rem;border-top:2px solid var(--ink)}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 .4rem}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+li a{color:var(--accent);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+li a:hover{text-decoration-thickness:2px}
+.center{grid-column:1;color:var(--muted);font-size:.92rem}
+.when{grid-row:1/3;grid-column:2;text-align:right;font-size:.9rem;white-space:nowrap}
+.when b{display:block;font-weight:600}
+.when span{color:var(--green)}
+.when .soon{color:#b4491c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .when .soon{color:#f0a37e}}
+.note{grid-column:1/3;color:var(--muted);font-size:.88rem}
+.empty{padding:18px;background:var(--soft);border-radius:6px;color:var(--muted)}
+.stale{padding:12px 16px;border-left:4px solid #b4491c;background:var(--soft);margin:0 0 1.6rem;font-size:.92rem}
+.alt{grid-column:1/3;font-size:.82rem;color:var(--muted)}
+.alt a{color:var(--muted);font-weight:400}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (max-width:480px){li{grid-template-columns:1fr}.when{grid-row:auto;grid-column:1;text-align:left}.note{grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+  <h1>What opportunities are available on <span class="dateWrap"><input type="date" id="d" aria-label="Pick a date"></span>?</h1>
+  <p class="sub">Pick a date. You’ll get the Middlebury jobs, internships, grants and fellowships still open then, with the office behind each one and a link to apply or read more.</p>
+  <div id="stale"></div>
+  <div id="out" aria-live="polite"></div>
+  <footer>Compiled Nov 30, 2026 from Middlebury web pages. Deadlines can change, so confirm with each office before you apply.</footer>
+</main>
+<script>
+var CTLR="CTLR (Fellowships)", URO="CTLR (Undergraduate Research)", IP="International Programs", DC="Middlebury in DC";
+var CF="https://www.middlebury.edu/teaching-learning-research/ctlr-updates/upcoming-deadlines-and-info-sessions-fellowships";
+var FL="https://www.middlebury.edu/teaching-learning-research/student-resources/fellowships/full-list/";
+var DATED=[
+ ["Winter Term internship for credit","Winter Term program","2026-11-30","Apply through MiddApply.","https://www.middlebury.edu/college/node/3889"],
+ ["Fulbright (campus deadline)",CTLR,"2026-09-09","National deadline is Oct 6, 2026.",FL+"fulbright"],
+ ["Watson Fellowship",CTLR,"2026-11-04","Final deadline; campus nomination was Sept 2.",FL+"watson"],
+ ["Truman Scholarship (campus nomination)",CTLR,"2026-11-10","Juniors only.",FL+"truman"],
+ ["David-Weill internal nomination",CTLR,"2026-10-01","",CF],
+ ["Senior Research Project Supplement",URO,"2026-10-01","Up to $1,200, or $3,000 for eligible international projects.",CF],
+ ["Registration of Intent to Study Away",IP,"2026-11-01","Required to apply for study away in 2027–28.","https://www.middlebury.edu/office/study-abroad/apply"],
+ ["Summer 2027 language immersion, priority round","Language Schools","2026-11-15","Decisions by Dec 15.","https://www.middlebury.edu/language-schools/admissions/application-instructions-immersion/deadlines"],
+ ["Brookings Economic Studies research assistant",DC,"2026-10-16","Full-time, Washington, DC.","https://careers-brookings.icims.com/jobs/3891/research-assistant-%28job-id%3a-2026-3891%29/job"],
+ ["Gallup Workplace Advisory Consulting intern, Summer 2027",DC,"2026-10-30","Paid $25/hour, 12 weeks, Washington, DC.","https://job-boards.greenhouse.io/gallup/jobs/4398221009"],
+ ["U.S. Treasury International Affairs Junior Fellowship",DC,"2026-10-31","Two-year fellowship for graduating seniors.","https://home.treasury.gov/about/careers-at-treasury/studentinternship-programs/international-affairs-junior-fellowship"],
+ ["Boren Scholarship (Middlebury internal deadline)",IP,"2027-01-15","For study abroad in 2027–28.","https://www.middlebury.edu/study-abroad/scholarships"],
+ ["Kellogg Fund: up to $5,000 for senior work",URO,"2027-01-24","Research expenses for senior work.","https://www.middlebury.edu/teaching-learning-research/ctlr-updates/spring-deadlines-and-events-fellowships-health-professions"],
+ ["NIH Summer Internship Program 2027",DC,"2027-01-26","Paid summer research. U.S. citizens and permanent residents. Noon ET.","https://www.training.nih.gov/research-training/pb/sip/"],
+ ["Hollings Scholarship (NOAA)",CTLR,"2027-01-31","Sophomores in a NOAA-related field.","https://www.noaa.gov/office-education/hollings-scholarship"],
+ ["Study Away application for 2027–28",IP,"2027-02-01","Hard deadline.","https://www.middlebury.edu/office/study-abroad/apply"],
+ ["Summer 2027 language immersion, first round","Language Schools","2027-02-01","","https://www.middlebury.edu/language-schools/admissions/application-instructions-immersion/deadlines"],
+ ["Davis Projects for Peace: up to $10,000","Innovation Hub","2027-02-03","National deadline. Campus deadline is earlier, so check with the Hub.","https://www.middlebury.edu/office/innovation-hub/projects-for-peace"],
+ ["Rangel Summer Enrichment Program",CTLR,"2027-02-07","International affairs.","https://www.middlebury.edu/teaching-learning-research/student-resources/fellowships"]
+];
+var ROLLING=[
+ ["Academic Travel Funding",URO,"Rolling. Funds conference travel.",CF],
+ ["Jobs and internships on Handshake","Career Center","Deadlines vary by posting.","https://middlebury.joinhandshake.com/login"]
+];
+var TBD=[
+ ["Summer Internship Grants ($4,000), Explore ($1,000) and Arts ($1,000) grants","Career Center","Last cycle: April 2. Applications open in February.","https://elc.middlebury.edu/channels/find-funding/"],
+ ["CCI-Select and MiddWorks for Vermont cohort internships","Career Center","Set per Handshake posting.","https://www.middlebury.edu/careers-internships/i-want-to/find-fund-internships/cohort-internships"],
+ ["MiddChallenge summer project grants","Innovation Hub","Last cycle: March 21.","https://www.middlebury.edu/innovation-hub/middchallenge"],
+ ["Cross-Cultural Community Engagement Grants","Center for Community Engagement","Up to $4,000. Deadline not found.","https://www.middlebury.edu/community-engagement/grants-and-funding/cross-cultural-community-engagement-grants"],
+ ["CCE Mini-Grants","Center for Community Engagement","About $25–$500. Deadline not found.","https://elc.middlebury.edu/experiences/cce-mini-grants/"],
+ ["Summer research (Amgen, SURF, REUs, summer research assistants)",URO,"Varies by program.",CF]
+];
+var VERIFIED="Fall 2026";
+var ONEOFF=["Brookings Economic Studies research assistant","Gallup Workplace Advisory Consulting intern, Summer 2027","U.S. Treasury International Affairs Junior Fellowship"];
+var HOME={"Winter Term program":"https://www.middlebury.edu/college/academics/programs-and-opportunities/winter-term","CTLR (Fellowships)":"https://www.middlebury.edu/teaching-learning-research/student-resources/fellowships","CTLR (Undergraduate Research)":"https://www.middlebury.edu/teaching-learning-research/student-resources/fellowships","International Programs":"https://www.middlebury.edu/office/study-abroad","Middlebury in DC":"https://www.middlebury.edu/midd-in-dc","Language Schools":"https://www.middlebury.edu/language-schools/","Innovation Hub":"https://www.middlebury.edu/office/innovation-hub","Career Center":"https://elc.middlebury.edu/","Center for Community Engagement":"https://www.middlebury.edu/community-engagement/about-us"};
+function roll(d,t){var p=d.split("-"),y=+p[0];while(Date.UTC(y,+p[1]-1,+p[2])<t)y++;return y+"-"+p[1]+"-"+p[2];}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function utc(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function fmt(s){var p=s.split("-");return MON[+p[1]-1]+" "+(+p[2])+", "+p[0];}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function row(name,center,url,note,whenTop,whenSub,soon){
+  var li=el("li"),a=el("a",null,name);a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  li.appendChild(a);
+  if(whenTop){var w=el("div","when");w.appendChild(el("b",null,whenTop));if(whenSub){w.appendChild(el("span",soon?"soon":null,whenSub));}li.appendChild(w);}
+  li.appendChild(el("div","center",center));
+  if(note)li.appendChild(el("div","note",note));
+  var h=HOME[center];
+  if(h){var al=el("div","alt","Link not working? Try the "),b=el("a",null,center+" site");b.href=h;b.target="_blank";b.rel="noopener noreferrer";al.appendChild(b);al.appendChild(document.createTextNode("."));li.appendChild(al);}
+  return li;
+}
+function section(out,title,hint,items){
+  if(!items.length)return;
+  out.appendChild(el("h2",null,title));
+  if(hint)out.appendChild(el("p","hint",hint));
+  var ul=el("ul");items.forEach(function(i){ul.appendChild(i);});out.appendChild(ul);
+}
+function render(){
+  var v=document.getElementById("d").value,out=document.getElementById("out");
+  out.textContent="";
+  if(!v){out.appendChild(el("p","empty","Choose a date above to see what’s open."));return;}
+  var t=utc(v),open=[],est=[];
+  DATED.forEach(function(o){
+    var days=Math.round((utc(o[2])-t)/864e5);
+    if(days>=0){open.push({o:o,days:days});return;}
+    if(ONEOFF.indexOf(o[0])>-1)return;
+    var nd=roll(o[2],t);est.push({o:o,d:nd,days:Math.round((utc(nd)-t)/864e5)});
+  });
+  est.sort(function(a,b){return a.days-b.days;});
+  open.sort(function(a,b){return a.days-b.days;});
+  var openRows=open.map(function(x){
+    var s=x.days===0?"due that day":x.days===1?"1 day left":x.days+" days left";
+    return row(x.o[0],x.o[1],x.o[4],x.o[3],fmt(x.o[2]),s,x.days<=14);
+  });
+  var estRows=est.map(function(x){return row(x.o[0],x.o[1],x.o[4],"Estimated from this year’s deadline. "+(x.o[3]||"")+" Confirm with the office.",fmt(x.d)+"*","about "+x.days+" days away");});
+  if(!openRows.length){out.appendChild(el("p","empty","No confirmed deadlines are open on or after "+fmt(v)+" yet. Estimated next-cycle dates, rolling programs and upcoming-cycle programs are below."));}
+  section(out,"Open on "+fmt(v)+" ("+openRows.length+" with a confirmed deadline)","",openRows);
+  section(out,"Expected next: estimated dates","These deadlines have already passed this cycle. The dates marked * assume they repeat on the same day next year.",estRows);
+  section(out,"Rolling or varies by posting","These don’t have a single deadline.",ROLLING.map(function(r){return row(r[0],r[1],r[3],r[2]);}));
+  section(out,"Next cycle: 2027 date not posted yet","Watch these. The note shows when they ran last time.",TBD.map(function(r){return row(r[0],r[1],r[3],r[2]);}));
+}
+var inp=document.getElementById("d");
+var n=new Date();
+inp.value=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+inp.addEventListener("input",render);inp.addEventListener("change",render);
+render();
+function sem(dt){var m=dt.getMonth()+1;return (m>=8?"Fall":m===1?"Winter":m<=5?"Spring":"Summer")+" "+dt.getFullYear();}
+var cur=sem(n),st=document.getElementById("stale");
+if(cur!==VERIFIED){st.className="stale";st.textContent="This list was last verified in "+VERIFIED+" and it’s now "+cur+". Dates marked * are estimates, and new postings may be missing. Ask the page owner to refresh it for the new semester.";}
+</script>
+</body>
+</html>
